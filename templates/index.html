@@ -1,0 +1,287 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Resume Parser
+    </title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="navbar__inner">
+
+        <a
+            href="#"
+            class="navbar__brand"
+        >
+
+            <span class="navbar__name">
+                 
+            </span>
+
+        </a>
+
+    </div>
+
+</header>
+
+<main class="main">
+
+    <article class="warning-card">
+
+        <h1 class="warning-title">
+            Resume Parser
+        </h1>
+
+        <p class="warning-desc">
+
+            Upload a PDF or DOCX resume to automatically
+            extract candidate information.
+
+        </p>
+
+        <form
+            action="/parse"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <section class="url-section">
+
+                <div class="url-section__label">
+                    Selected Resume
+                </div>
+
+                <div class="url-box">
+
+                    <span id="file-name">
+                        No file selected
+                    </span>
+
+                </div>
+
+            </section>
+
+            <input
+                type="file"
+                name="resume"
+                id="resume"
+                accept=".pdf,.docx"
+                hidden
+                required
+            >
+
+            <div class="actions">
+
+                <button
+                    type="button"
+                    class="btn btn--safe"
+                    onclick="
+                        document
+                        .getElementById('resume')
+                        .click()
+                    "
+                >
+                    Choose Resume
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn btn--danger"
+                >
+                    Parse Resume
+                </button>
+
+            </div>
+
+        </form>
+
+    </article>
+
+    {% if result %}
+
+    <div
+        class="warning-card"
+        style="
+            margin-top:40px;
+            max-width:1000px;
+            text-align:left;
+        "
+    >
+
+        <h2>
+            Candidate Information
+        </h2>
+
+        <hr>
+
+        <p>
+            <strong>Name:</strong>
+            {{ result.name }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ result.email }}
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            {{ result.phone }}
+        </p>
+
+        <br>
+
+        <h2>
+            Skills
+        </h2>
+
+        <ul>
+
+            {% for skill in result.skills %}
+
+            <li>
+                {{ skill }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+        <br>
+
+        <h2>
+            Education
+        </h2>
+
+        {% for edu in result.education %}
+
+        <div>
+
+            <strong>
+                {{ edu.institution }}
+            </strong>
+
+            <br>
+
+            {{ edu.degree }}
+
+            <br>
+
+            {{ edu.year }}
+
+        </div>
+
+        <br>
+
+        {% endfor %}
+
+        <h2>
+            Projects
+        </h2>
+
+        {% for project in result.projects %}
+
+        <div>
+
+            <strong>
+                {{ project.name }}
+            </strong>
+
+            <br>
+
+            {{ project.description }}
+
+        </div>
+
+        <br>
+
+        {% endfor %}
+
+        <h2>
+            Experience
+        </h2>
+
+        {% for exp in result.experience %}
+
+        <div>
+
+            <strong>
+                {{ exp.company }}
+            </strong>
+
+            <br>
+
+            {{ exp.title }}
+
+            <br>
+
+            {{ exp.duration }}
+
+        </div>
+
+        <br>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+</main>
+
+<script>
+
+const resumeInput =
+document.getElementById(
+    "resume"
+);
+
+const fileName =
+document.getElementById(
+    "file-name"
+);
+
+resumeInput.addEventListener(
+    "change",
+    function(){
+
+        if(this.files.length){
+
+            fileName.textContent =
+            this.files[0].name;
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
+ 
